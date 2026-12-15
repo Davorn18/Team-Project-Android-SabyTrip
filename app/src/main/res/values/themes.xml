@@ -1,0 +1,25 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ProjectSabaytipKH" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+    </style>
+
+    <style name="Theme.ProjectSabaytipKH" parent="Base.Theme.ProjectSabaytipKH" />
+
+    <!-- Style រង្វង់មូល 50% សម្រាប់ Logo -->
+    <style name="CircleImageView">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Style ជ្រុងកោង 12dp សម្រាប់រូបភាព -->
+    <style name="RoundedImage12">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <!-- Style ជ្រុងកោង 16dp សម្រាប់រូបភាពធំ -->
+    <style name="RoundedImage16">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+</resources>
