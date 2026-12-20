@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A1F18"
+    tools:ignore="HardcodedText">
+
+    <!-- Background Image -->
+    <ImageView
+        android:id="@+id/ivSplashBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Phra Phrom Background"
+        android:scaleType="centerCrop"
+        android:src="@drawable/splash_phra_phrom" />
+
+    <!-- Soft Top-to-Bottom Overlay so the temple center stays visible -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#990A1F18" />
+
+    <!-- Upper Brand Block (Shifted Up to Avoid Blocking the Temple) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="28dp"
+        android:paddingTop="68dp">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="104dp"
+            android:layout_height="104dp"
+            app:cardBackgroundColor="#123C2F"
+            app:cardCornerRadius="52dp"
+            app:cardElevation="8dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="SabaytipKH Logo"
+                android:scaleType="centerCrop"
+                android:src="@drawable/logo_sabaytip_kh" />
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:shadowColor="#CC0A1F18"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6"
+            android:text="SabaytipKH"
+            android:textColor="#E5B95C"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:shadowColor="#CC0A1F18"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:text="Joyful Journeys Across Cambodia"
+            android:textColor="#FBF4EC"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:shadowColor="#CC0A1F18"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:text="Sacred heritage, hidden escapes, and living stories."
+            android:textColor="#E6ECE8"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Bottom Highlight Strip -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="30dp"
+        app:cardBackgroundColor="#CC123C2F"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.08"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="TEMPLES • HIGHLANDS • CULTURE"
+            android:textColor="#E5B95C"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </androidx.cardview.widget.CardView>
+</FrameLayout>

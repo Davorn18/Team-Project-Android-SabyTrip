@@ -1,231 +1,244 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FBF4EC"
-    android:fillViewport="true">
+    tools:ignore="HardcodedText,Typos,SmallSp,UseCompoundDrawables,InefficientWeight,TooManyViews,UnusedAttribute">
 
-    <LinearLayout
+    <!-- Scrollable Main Content -->
+    <ScrollView
+        android:id="@+id/mainScrollView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingBottom="28dp">
+        android:layout_height="match_parent"
+        android:layout_above="@+id/bottomNavContainer"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="32dp">
 
-        <!-- 1. Hero Banner + Top Bar + Explore Now -->
-        <FrameLayout
+        <LinearLayout
+            android:id="@+id/feedListContainer"
             android:layout_width="match_parent"
-            android:layout_height="375dp">
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-            <ImageView
-                android:id="@+id/ivHeroBanner"
+            <!-- 1. HERO BANNER -->
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="Cambodia Angkor Banner"
-                android:scaleType="centerCrop"
-                android:src="@drawable/hero_angkor" />
+                android:layout_height="350dp">
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="#660A1F18" />
-
-            <!-- Top Bar -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="top"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="18dp"
-                android:paddingTop="20dp">
-
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:id="@+id/ivTopLogo"
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
-                    android:background="#FFFFFF"
-                    android:contentDescription="SabaytipKH Logo"
-                    android:elevation="4dp"
-                    android:padding="2dp"
+                <ImageView
+                    android:id="@+id/ivHeroBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Cambodia Angkor Banner"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/logo_sabaytip_kh"
-                    app:shapeAppearanceOverlay="@style/CircleImageView"
-                    app:strokeColor="#E5B95C"
-                    app:strokeWidth="1.5dp" />
+                    android:src="@drawable/hero_angkor" />
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#660A1F18" />
+
+                <!-- Top Bar (Single Clean Logo + Title + Bell) -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:layout_gravity="top"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="18dp">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        app:cardBackgroundColor="#123C2F"
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="5dp">
+
+                        <ImageView
+                            android:id="@+id/ivTopLogo"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="SabaytipKH Logo"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/logo_sabaytip_kh" />
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="SabaytipKH"
+                            android:textColor="#E5B95C"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Discover Cambodia"
+                            android:textColor="#FBF4EC"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/ivBell"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FBF4EC"
+                        app:cardCornerRadius="21dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Notifications"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_notifications" />
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Hero Text & Explore Now -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingBottom="24dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="SabaytipKH"
-                        android:textColor="#E5B95C"
+                        android:text="Cambodia"
+                        android:textColor="#FFFFFF"
+                        android:textSize="32sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="is More Beautiful\nThan You Imagine"
+                        android:textColor="#F5F5F5"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnExploreNow"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Discover Cambodia"
-                        android:textColor="#FBF4EC"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <ImageView
-                    android:id="@+id/ivBell"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_gem_card"
-                    android:contentDescription="Notifications"
-                    android:elevation="4dp"
-                    android:padding="9dp"
-                    android:src="@drawable/ic_notifications" />
-            </LinearLayout>
-
-            <!-- Hero Text & Explore Now -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                android:orientation="vertical"
-                android:paddingHorizontal="20dp"
-                android:paddingBottom="28dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Cambodia"
-                    android:textColor="#FFFFFF"
-                    android:textSize="34sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="is More Beautiful\nThan You Imagine"
-                    android:textColor="#F5F5F5"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnExploreNow"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_explore_button"
-                    android:elevation="4dp"
-                    android:paddingHorizontal="22dp"
-                    android:text="Explore Now  >"
-                    android:textAllCaps="false"
-                    android:textColor="#123C2F"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </FrameLayout>
-
-        <!-- 2. Hidden Gems -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="14dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_gem_card"
-            android:elevation="3dp"
-            android:orientation="vertical"
-            android:padding="14dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:contentDescription="Hidden Gems Pin"
-                    android:src="@drawable/ic_gem_pin" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Hidden Gems"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_explore_button"
+                        android:paddingHorizontal="20dp"
+                        android:text="Explore Now  >"
+                        android:textAllCaps="false"
                         android:textColor="#123C2F"
-                        android:textSize="18sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Discover lesser-known but breathtaking places"
-                        android:textColor="#6B726E"
-                        android:textSize="11sp" />
                 </LinearLayout>
+            </FrameLayout>
 
-                <TextView
-                    android:id="@+id/tvSeeAllGems"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_input_rounded"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="6dp"
-                    android:text="See All >"
-                    android:textColor="#123C2F"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
+            <!-- 2. HIDDEN GEMS -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="14dp"
                 android:layout_marginTop="14dp"
-                android:orientation="horizontal">
+                android:background="@drawable/bg_gem_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="12dp">
 
-                <!-- Bousra -->
                 <LinearLayout
-                    android:id="@+id/cardBousra"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_input_rounded"
-                    android:clickable="true"
-                    android:elevation="2dp"
-                    android:focusable="true"
-                    android:orientation="vertical"
-                    android:padding="5dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="106dp">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Hidden Gems Pin"
+                        android:src="@drawable/ic_gem_pin" />
 
-                        <com.google.android.material.imageview.ShapeableImageView
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Hidden Gems"
+                            android:textColor="#123C2F"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Discover lesser-known but breathtaking places"
+                            android:textColor="#6B726E"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvSeeAllGems"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_input_rounded"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="5dp"
+                        android:text="See All >"
+                        android:textColor="#123C2F"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <!-- Bousra -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardBousra"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp">
+
+                        <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:contentDescription="Bousra Waterfall"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/gem_bousra"
-                            app:shapeAppearanceOverlay="@style/RoundedImage12" />
+                            android:src="@drawable/gem_bousra" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_gravity="top|end"
                             android:layout_margin="6dp"
                             android:contentDescription="Favorite"
@@ -235,11 +248,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="bottom"
-                            android:background="#800A1F18"
+                            android:background="#880A1F18"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
-                            android:paddingHorizontal="6dp"
-                            android:paddingVertical="4dp">
+                            android:padding="5dp">
 
                             <ImageView
                                 android:layout_width="11dp"
@@ -253,41 +265,33 @@
                                 android:layout_marginStart="3dp"
                                 android:text="Bousra\nWaterfall"
                                 android:textColor="#FFFFFF"
-                                android:textSize="10sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
-                    </FrameLayout>
-                </LinearLayout>
+                    </androidx.cardview.widget.CardView>
 
-                <!-- Koh Ta Kiev -->
-                <LinearLayout
-                    android:id="@+id/cardKohTaKiev"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_input_rounded"
-                    android:clickable="true"
-                    android:elevation="2dp"
-                    android:focusable="true"
-                    android:orientation="vertical"
-                    android:padding="5dp">
+                    <!-- Koh Ta Kiev -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardKohTaKiev"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp">
 
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="106dp">
-
-                        <com.google.android.material.imageview.ShapeableImageView
+                        <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:contentDescription="Koh Ta Kiev Island"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/gem_koh_ta_kiev"
-                            app:shapeAppearanceOverlay="@style/RoundedImage12" />
+                            android:src="@drawable/gem_koh_ta_kiev" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_gravity="top|end"
                             android:layout_margin="6dp"
                             android:contentDescription="Favorite"
@@ -297,11 +301,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="bottom"
-                            android:background="#800A1F18"
+                            android:background="#880A1F18"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
-                            android:paddingHorizontal="6dp"
-                            android:paddingVertical="4dp">
+                            android:padding="5dp">
 
                             <ImageView
                                 android:layout_width="11dp"
@@ -315,41 +318,33 @@
                                 android:layout_marginStart="3dp"
                                 android:text="Koh Ta Kiev\nIsland"
                                 android:textColor="#FFFFFF"
-                                android:textSize="10sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
-                    </FrameLayout>
-                </LinearLayout>
+                    </androidx.cardview.widget.CardView>
 
-                <!-- Kampong Phluk -->
-                <LinearLayout
-                    android:id="@+id/cardKampongPhluk"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_input_rounded"
-                    android:clickable="true"
-                    android:elevation="2dp"
-                    android:focusable="true"
-                    android:orientation="vertical"
-                    android:padding="5dp">
+                    <!-- Kampong Phluk -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardKampongPhluk"
+                        android:layout_width="0dp"
+                        android:layout_height="108dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp">
 
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="106dp">
-
-                        <com.google.android.material.imageview.ShapeableImageView
+                        <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:contentDescription="Kampong Phluk"
                             android:scaleType="centerCrop"
-                            android:src="@drawable/kampong_phluk"
-                            app:shapeAppearanceOverlay="@style/RoundedImage12" />
+                            android:src="@drawable/kampong_phluk" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_gravity="top|end"
                             android:layout_margin="6dp"
                             android:contentDescription="Favorite"
@@ -359,11 +354,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="bottom"
-                            android:background="#800A1F18"
+                            android:background="#880A1F18"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
-                            android:paddingHorizontal="6dp"
-                            android:paddingVertical="4dp">
+                            android:padding="5dp">
 
                             <ImageView
                                 android:layout_width="11dp"
@@ -377,589 +371,392 @@
                                 android:layout_marginStart="3dp"
                                 android:text="Kampong\nPhluk"
                                 android:textColor="#FFFFFF"
-                                android:textSize="10sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
-                    </FrameLayout>
+                    </androidx.cardview.widget.CardView>
                 </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
 
-        <!-- 3. Explore by Category (4 Categories) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="14dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_gem_card"
-            android:elevation="3dp"
-            android:orientation="vertical"
-            android:padding="14dp">
+            <!-- 3. EXPLORE BY CATEGORY (4 CATEGORIES) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="14dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_gem_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="12dp">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Explore by Category"
+                    android:textColor="#123C2F"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/catNature"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:background="#E8F3EE"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:contentDescription="Nature"
+                            android:src="@drawable/ic_cat_nature" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Nature"
+                            android:textColor="#123C2F"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/catBeaches"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="3dp"
+                        android:layout_weight="1"
+                        android:background="#E6F2F8"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:contentDescription="Beaches"
+                            android:src="@drawable/ic_cat_beach" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Beaches"
+                            android:textColor="#123C2F"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/catTemples"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="3dp"
+                        android:layout_weight="1"
+                        android:background="#FDF3DE"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:contentDescription="Temples"
+                            android:src="@drawable/ic_cat_temple" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Temples"
+                            android:textColor="#123C2F"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/catMountains"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:background="#EEF1F6"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:contentDescription="Mountains"
+                            android:src="@drawable/ic_cat_mountain" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Mountains"
+                            android:textColor="#123C2F"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 4. EXPERIENCE CAMBODIAN CULTURE BANNER -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardCultureBanner"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginHorizontal="14dp"
+                android:layout_marginTop="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Experience Cambodian Culture"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/royal" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#880A1F18" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Experience\nCambodian Culture"
+                            android:textColor="#FFFFFF"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="Feel the tradition, live the culture"
+                            android:textColor="#FBF4EC"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_explore_button"
+                        android:contentDescription="Open Culture Story"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_arrow_forward" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 5. FACEBOOK-STYLE TRAVEL FEED HEADER -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Explore by Category"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="18dp"
+                android:text="Travel Feed &amp; Cultural Stories"
                 android:textColor="#123C2F"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <LinearLayout
+            <!-- POST 1: BAYON TEMPLE -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardBayon"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:orientation="horizontal">
+                android:layout_marginHorizontal="14dp"
+                android:layout_marginTop="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp">
 
-                <!-- Nature -->
                 <LinearLayout
-                    android:id="@+id/catNature"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_input_rounded"
-                    android:clickable="true"
-                    android:elevation="2dp"
-                    android:focusable="true"
-                    android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingVertical="12dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:contentDescription="Nature"
-                        android:src="@drawable/ic_cat_nature" />
+                    android:padding="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Nature"
+                        android:text="Bayon Temple • Siem Reap"
                         android:textColor="#123C2F"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Beaches -->
-                <LinearLayout
-                    android:id="@+id/catBeaches"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_input_rounded"
-                    android:clickable="true"
-                    android:elevation="2dp"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:paddingVertical="12dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:contentDescription="Beaches"
-                        android:src="@drawable/ic_cat_beach" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Beaches"
-                        android:textColor="#123C2F"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Temples -->
-                <LinearLayout
-                    android:id="@+id/catTemples"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_input_rounded"
-                    android:clickable="true"
-                    android:elevation="2dp"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:paddingVertical="12dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:contentDescription="Temples"
-                        android:src="@drawable/ic_cat_temple" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Temples"
-                        android:textColor="#123C2F"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Mountains -->
-                <LinearLayout
-                    android:id="@+id/catMountains"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_input_rounded"
-                    android:clickable="true"
-                    android:elevation="2dp"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:paddingVertical="12dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:contentDescription="Mountains"
-                        android:src="@drawable/ic_cat_mountain" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Mountains"
-                        android:textColor="#123C2F"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
-        <!-- Experience Cambodian Culture Banner -->
-        <FrameLayout
-            android:id="@+id/cardCultureBanner"
-            android:layout_width="match_parent"
-            android:layout_height="128dp"
-            android:layout_marginHorizontal="14dp"
-            android:layout_marginTop="16dp"
-            android:clickable="true"
-            android:elevation="3dp"
-            android:focusable="true">
-
-            <com.google.android.material.imageview.ShapeableImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="Experience Cambodian Culture"
-                android:scaleType="centerCrop"
-                android:src="@drawable/royal"
-                app:shapeAppearanceOverlay="@style/RoundedImage16" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="#880A1F18" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="18dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Experience\nCambodian Culture"
-                        android:textColor="#FFFFFF"
-                        android:textSize="19sp"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Feel the tradition, live the culture"
-                        android:textColor="#FBF4EC"
+                        android:text="Built under King Jayavarman VII with over 200 serene smiling stone faces and carvings of daily Khmer life."
+                        android:textColor="#333C38"
                         android:textSize="12sp" />
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="190dp"
+                        android:layout_marginTop="10dp"
+                        android:contentDescription="Bayon Temple"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/bayon_temple" />
                 </LinearLayout>
-
-                <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:background="@drawable/bg_explore_button"
-                    android:contentDescription="Open Culture Story"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_arrow_forward" />
-            </LinearLayout>
-        </FrameLayout>
-
-        <!-- Bottom Navigation Bar (Home, Explore, Center Gold Pin, Saved, Profile) -->
-        <LinearLayout
-            android:id="@+id/bottomNavBar"
-            android:layout_width="match_parent"
-            android:layout_height="68dp"
-            android:layout_marginHorizontal="12dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_gem_card"
-            android:elevation="4dp"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:paddingHorizontal="8dp">
-
-            <!-- Home (Active) -->
-            <LinearLayout
-                android:id="@+id/navHome"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_button_ripple"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Home"
-                    android:src="@drawable/ic_nav_home" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Home"
-                    android:textColor="#FFFFFF"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Explore -->
-            <LinearLayout
-                android:id="@+id/navExplore"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Explore"
-                    android:src="@drawable/ic_nav_explore" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Explore"
-                    android:textColor="#123C2F"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <!-- Center Gold Pin -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/navCenterPin"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginHorizontal="4dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="#E5B95C"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="4dp">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:contentDescription="Map Pin"
-                    android:src="@drawable/ic_pin_small" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Saved -->
-            <LinearLayout
-                android:id="@+id/navSaved"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Saved"
-                    android:src="@drawable/ic_nav_saved" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Saved"
-                    android:textColor="#123C2F"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <!-- Profile -->
-            <LinearLayout
-                android:id="@+id/navProfile"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Profile"
-                    android:src="@drawable/ic_nav_profile" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Profile"
-                    android:textColor="#123C2F"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- 4. Featured Stories & Heritage (All 5 Destinations) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="14dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_gem_card"
-            android:elevation="3dp"
-            android:orientation="vertical"
-            android:padding="14dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Featured Stories &amp; Heritage"
-                android:textColor="#123C2F"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Tap any place to read its history, culture, and travel tips"
-                android:textColor="#6B726E"
-                android:textSize="11sp" />
-
-            <!-- 1. Bayon Temple -->
-            <LinearLayout
-                android:id="@+id/cardBayon"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_input_rounded"
-                android:clickable="true"
-                android:elevation="2dp"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="8dp">
-
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:layout_width="82dp"
-                    android:layout_height="82dp"
-                    android:contentDescription="Bayon Temple"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/bayon_temple"
-                    app:shapeAppearanceOverlay="@style/RoundedImage12" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Bayon Temple"
-                        android:textColor="#123C2F"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Siem Reap • Smiling stone towers of Angkor"
-                        android:textColor="#6B726E"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Open Detail"
-                    android:src="@drawable/ic_arrow_forward" />
-            </LinearLayout>
-
-            <!-- 2. Bokor Mountain -->
-            <LinearLayout
+            <!-- POST 2: BOKOR MOUNTAIN -->
+            <androidx.cardview.widget.CardView
                 android:id="@+id/cardBokor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_input_rounded"
+                android:layout_marginHorizontal="14dp"
+                android:layout_marginTop="12dp"
                 android:clickable="true"
-                android:elevation="2dp"
                 android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="8dp">
-
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:layout_width="82dp"
-                    android:layout_height="82dp"
-                    android:contentDescription="Bokor Mountain"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/bokor_mountain"
-                    app:shapeAppearanceOverlay="@style/RoundedImage12" />
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:padding="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Bokor Mountain"
+                        android:text="Bokor Mountain • Kampot"
                         android:textColor="#123C2F"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Knong Psar • Kampong Speu"
+                            android:textColor="#123C2F"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="High grassy meadow inside the Cardamom wilderness with wide horizons, hiking trails, and starlit nights."
+                            android:textColor="#333C38"
+                            android:textSize="12sp" />
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="190dp"
+                            android:layout_marginTop="10dp"
+                            android:contentDescription="Knong Psar"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/knong_psar" />
+                    </LinearLayout>
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Kampot • Misty highland breezes &amp; heritage"
-                        android:textColor="#6B726E"
+                        android:layout_marginTop="4dp"
+                        android:text="Misty highland retreat known for cool mountain air, sweeping views, and layered heritage landmarks."
+                        android:textColor="#333C38"
                         android:textSize="12sp" />
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="190dp"
+                        android:layout_marginTop="10dp"
+                        android:contentDescription="Bokor Mountain"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/bokor_mountain" />
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Open Detail"
-                    android:src="@drawable/ic_arrow_forward" />
-            </LinearLayout>
-
-            <!-- 3. Knong Psar -->
-            <LinearLayout
+            <!-- POST 3: KNONG PSAR -->
+            <androidx.cardview.widget.CardView
                 android:id="@+id/cardKnongPsar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_input_rounded"
+                android:layout_marginHorizontal="14dp"
+                android:layout_marginTop="12dp"
                 android:clickable="true"
-                android:elevation="2dp"
                 android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="8dp">
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp">
 
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:layout_width="82dp"
-                    android:layout_height="82dp"
-                    android:contentDescription="Knong Psar"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/knong_psar"
-                    app:shapeAppearanceOverlay="@style/RoundedImage12" />
+            </androidx.cardview.widget.CardView>
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Knong Psar"
-                        android:textColor="#123C2F"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Kampong Speu • High meadow &amp; starlit peaks"
-                        android:textColor="#6B726E"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Open Detail"
-                    android:src="@drawable/ic_arrow_forward" />
-            </LinearLayout>
-
-            <!-- 4. Kirirom Mountain -->
-            <LinearLayout
+            <!-- POST 4: KIRIROM MOUNTAIN -->
+            <androidx.cardview.widget.CardView
                 android:id="@+id/cardKirirom"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_input_rounded"
+                android:layout_marginHorizontal="14dp"
+                android:layout_marginTop="12dp"
                 android:clickable="true"
-                android:elevation="2dp"
                 android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="8dp">
-
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:layout_width="82dp"
-                    android:layout_height="82dp"
-                    android:contentDescription="Kirirom Mountain"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/kirirom_mountain"
-                    app:shapeAppearanceOverlay="@style/RoundedImage12" />
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:padding="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kirirom Mountain"
+                        android:text="Kirirom Mountain • Kampong Speu"
                         android:textColor="#123C2F"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -967,52 +764,45 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Kampong Speu • Pine forests &amp; calm air"
-                        android:textColor="#6B726E"
+                        android:layout_marginTop="4dp"
+                        android:text="Peaceful pine-covered national park offering cool forest breezes, scenic viewpoints, and calm weekend escapes."
+                        android:textColor="#333C38"
                         android:textSize="12sp" />
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="190dp"
+                        android:layout_marginTop="10dp"
+                        android:contentDescription="Kirirom Mountain"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/kirirom_mountain" />
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Open Detail"
-                    android:src="@drawable/ic_arrow_forward" />
-            </LinearLayout>
-
-            <!-- 5. Phnom Chisor -->
-            <LinearLayout
+            <!-- POST 5: PHNOM CHISOR -->
+            <androidx.cardview.widget.CardView
                 android:id="@+id/cardPhnomChisor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_input_rounded"
+                android:layout_marginHorizontal="14dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="16dp"
                 android:clickable="true"
-                android:elevation="2dp"
                 android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="8dp">
-
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:layout_width="82dp"
-                    android:layout_height="82dp"
-                    android:contentDescription="Phnom Chisor"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/phnom_chisor"
-                    app:shapeAppearanceOverlay="@style/RoundedImage12" />
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:padding="12dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Phnom Chisor"
+                        android:text="Phnom Chisor • Takeo Province"
                         android:textColor="#123C2F"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -1020,100 +810,49 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Takeo • Ancient hilltop sanctuary &amp; plains"
-                        android:textColor="#6B726E"
+                        android:layout_marginTop="4dp"
+                        android:text="11th-century Angkorian hilltop brick and sandstone sanctuary overlooking Takeo's countryside and living traditions."
+                        android:textColor="#333C38"
                         android:textSize="12sp" />
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="190dp"
+                        android:layout_marginTop="10dp"
+                        android:contentDescription="Phnom Chisor"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/phnom_chisor" />
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Open Detail"
-                    android:src="@drawable/ic_arrow_forward" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-    </LinearLayout>
-    <!-- Experience Cambodian Culture Banner -->
-    <FrameLayout
-        android:id="@+id/cardCultureBanner"
-        android:layout_width="match_parent"
-        android:layout_height="128dp"
-        android:layout_marginHorizontal="14dp"
-        android:layout_marginTop="16dp"
-        android:clickable="true"
-        android:elevation="3dp"
-        android:focusable="true">
-
-        <com.google.android.material.imageview.ShapeableImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="Experience Cambodian Culture"
-            android:scaleType="centerCrop"
-            android:src="@drawable/royal"
-            app:shapeAppearanceOverlay="@style/RoundedImage16" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="#880A1F18" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="18dp">
-
-            <LinearLayout
-                android:layout_width="0dp"
+            <!-- Footer for Endless Feed -->
+            <TextView
+                android:id="@+id/tvFeedFooter"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Experience\nCambodian Culture"
-                    android:textColor="#FFFFFF"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Feel the tradition, live the culture"
-                    android:textColor="#FBF4EC"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/bg_explore_button"
-                android:contentDescription="Open Culture Story"
-                android:padding="8dp"
-                android:src="@drawable/ic_arrow_forward" />
+                android:gravity="center"
+                android:paddingVertical="14dp"
+                android:text="Scroll for more cultural stories..."
+                android:textColor="#6B726E"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
-    </FrameLayout>
+    </ScrollView>
 
-    <!-- Bottom Navigation Bar (Home, Explore, Center Gold Pin, Saved, Profile) -->
+    <!-- 6. FIXED BOTTOM NAVIGATION BAR -->
     <LinearLayout
-        android:id="@+id/bottomNavBar"
+        android:id="@+id/bottomNavContainer"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
-        android:layout_marginHorizontal="12dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/bg_gem_card"
-        android:elevation="4dp"
+        android:layout_height="70dp"
+        android:layout_alignParentBottom="true"
+        android:background="#FFFFFF"
+        android:baselineAligned="false"
+        android:elevation="10dp"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingHorizontal="8dp">
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="6dp">
 
-        <!-- Home (Active) -->
         <LinearLayout
             android:id="@+id/navHome"
             android:layout_width="0dp"
@@ -1141,7 +880,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Explore -->
         <LinearLayout
             android:id="@+id/navExplore"
             android:layout_width="0dp"
@@ -1167,7 +905,6 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- Center Gold Pin -->
         <androidx.cardview.widget.CardView
             android:id="@+id/navCenterPin"
             android:layout_width="48dp"
@@ -1177,7 +914,7 @@
             android:focusable="true"
             app:cardBackgroundColor="#E5B95C"
             app:cardCornerRadius="24dp"
-            app:cardElevation="4dp">
+            app:cardElevation="5dp">
 
             <ImageView
                 android:layout_width="24dp"
@@ -1187,7 +924,6 @@
                 android:src="@drawable/ic_pin_small" />
         </androidx.cardview.widget.CardView>
 
-        <!-- Saved -->
         <LinearLayout
             android:id="@+id/navSaved"
             android:layout_width="0dp"
@@ -1213,7 +949,6 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- Profile -->
         <LinearLayout
             android:id="@+id/navProfile"
             android:layout_width="0dp"
@@ -1238,6 +973,5 @@
                 android:textColor="#123C2F"
                 android:textSize="11sp" />
         </LinearLayout>
-
     </LinearLayout>
-</ScrollView>
+</RelativeLayout>
