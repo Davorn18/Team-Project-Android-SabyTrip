@@ -2,78 +2,159 @@ package com.example.projectsabaytipkh;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.InputType;
-import android.view.MotionEvent;
+import android.text.TextUtils;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
+import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
+
 public class RegisterActivity extends AppCompatActivity {
 
-    private EditText etFullName, etEmail, etPassword;
+    private EditText etFullName, etRegisterEmail, etRegisterPassword;
+    private ImageView ivToggleRegisterPassword;
     private Button btnRegister;
-    private ImageView ivTogglePassword;
+    private ProgressBar progressRegister;
     private TextView tvGoToLogin;
-    private View btnGmailRegister;
+
     private boolean isPasswordVisible = false;
+
+    private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
+        mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+
         etFullName = findViewById(R.id.etFullName);
-        etEmail = findViewById(R.id.etRegisterEmail);
-        etPassword = findViewById(R.id.etRegisterPassword);
+        etRegisterEmail = findViewById(R.id.etRegisterEmail);
+        etRegisterPassword = findViewById(R.id.etRegisterPassword);
+        ivToggleRegisterPassword = findViewById(R.id.ivToggleRegisterPassword);
         btnRegister = findViewById(R.id.btnRegister);
-        ivTogglePassword = findViewById(R.id.ivToggleRegisterPassword);
+        progressRegister = findViewById(R.id.progressRegister);
         tvGoToLogin = findViewById(R.id.tvGoToLogin);
-        btnGmailRegister = findViewById(R.id.btnGmailRegister);
 
-        ivTogglePassword.setOnClickListener(v -> {
-            isPasswordVisible = !isPasswordVisible;
-            if (isPasswordVisible) {
-                etPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-            } else {
-                etPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-            }
-            etPassword.setSelection(etPassword.length());
-        });
+        ivToggleRegisterPassword.setOnClickListener(v -> togglePasswordVisibility());
 
-        btnRegister.setOnClickListener(v -> {
-            Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
-            startActivity(intent);
+        btnRegister.setOnClickListener(v -> attemptRegister());
+
+        tvGoToLogin.setOnClickListener(v -> {
+            startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
             finish();
         });
-
-        tvGoToLogin.setOnClickListener(v -> finish());
-
-        btnGmailRegister.setOnClickListener(v ->
-                Toast.makeText(this, "Gmail sign-up clicked", Toast.LENGTH_SHORT).show()
-        );
-
-        attachPressAnimation(btnRegister);
-        attachPressAnimation(btnGmailRegister);
     }
 
-    private void attachPressAnimation(View view) {
-        if (view == null) return;
-        view.setOnTouchListener((v, event) -> {
-            switch (event.getAction()) {
-                case MotionEvent.ACTION_DOWN:
-                    v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(110).start();
-                    break;
-                case MotionEvent.ACTION_UP:
-                case MotionEvent.ACTION_CANCEL:
-                    v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(140).start();
-                    break;
-            }
-            return false;
-        });
+    private void togglePasswordVisibility() {
+        int selection = etRegisterPassword.getSelectionEnd();
+        if (isPasswordVisible) {
+            etRegisterPassword.setTransformationMethod(PasswordTransformationMethod.getInstance());
+            isPasswordVisible = false;
+        } else {
+            etRegisterPassword.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+            isPasswordVisible = true;
+        }
+        etRegisterPassword.setSelection(Math.max(0, selection));
+    }
+
+    private void attemptRegister() {
+        String fullName = etFullName.getText().toString().trim();
+        String email = etRegisterEmail.getText().toString().trim();
+        String password = etRegisterPassword.getText().toString();
+
+        if (TextUtils.isEmpty(fullName)) {
+            etFullName.setError("Please enter your full name");
+            etFullName.requestFocus();
+            return;
+        }
+
+        if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etRegisterEmail.setError("Please enter a valid email address");
+            etRegisterEmail.requestFocus();
+            return;
+        }
+
+        if (TextUtils.isEmpty(password) || password.length() < 6) {
+            etRegisterPassword.setError("Password must be at least 6 characters");
+            etRegisterPassword.requestFocus();
+            return;
+        }
+
+        setLoading(true);
+
+        mAuth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    if (!task.isSuccessful()) {
+                        setLoading(false);
+                        String message = task.getException() != null
+                                ? task.getException().getMessage()
+                                : "Registration failed";
+                        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                        return;
+                    }
+
+                    FirebaseUser user = mAuth.getCurrentUser();
+                    if (user == null) {
+                        setLoading(false);
+                        Toast.makeText(this, "User session unavailable", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    saveUserProfileToFirestore(user.getUid(), fullName, email);
+                });
+    }
+
+    private void saveUserProfileToFirestore(String uid, String fullName, String email) {
+        Map<String, Object> userProfile = new HashMap<>();
+        userProfile.put("uid", uid);
+        userProfile.put("fullName", fullName);
+        userProfile.put("email", email);
+        userProfile.put("createdAt", FieldValue.serverTimestamp());
+
+        db.collection("users")
+                .document(uid)
+                .set(userProfile)
+                .addOnSuccessListener(unused -> {
+                    setLoading(false);
+                    Toast.makeText(this, "Account created successfully", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(intent);
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    setLoading(false);
+                    Toast.makeText(
+                            this,
+                            "Account created, but saving profile failed: " + e.getMessage(),
+                            Toast.LENGTH_LONG
+                    ).show();
+                });
+    }
+
+    private void setLoading(boolean loading) {
+        progressRegister.setVisibility(loading ? View.VISIBLE : View.GONE);
+        btnRegister.setEnabled(!loading);
+        etFullName.setEnabled(!loading);
+        etRegisterEmail.setEnabled(!loading);
+        etRegisterPassword.setEnabled(!loading);
     }
 }
