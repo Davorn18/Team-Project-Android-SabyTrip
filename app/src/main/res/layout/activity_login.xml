@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FBF4EC"
+    android:background="#FFFFFF"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
@@ -11,22 +12,21 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingHorizontal="26dp"
+        android:paddingHorizontal="24dp"
         android:paddingTop="32dp"
         android:paddingBottom="28dp">
 
         <!-- App Logo -->
-        <!-- App Logo (Circular & Compact) -->
         <androidx.cardview.widget.CardView
-            android:layout_width="78dp"
-            android:layout_height="78dp"
-            android:layout_marginTop="8dp"
+            android:layout_width="82dp"
+            android:layout_height="82dp"
+            android:layout_marginTop="6dp"
             app:cardBackgroundColor="#123C2F"
-            app:cardCornerRadius="39dp"
-            app:cardElevation="3dp">
+            app:cardCornerRadius="41dp"
+            app:cardElevation="4dp">
 
             <ImageView
-                android:id="@+id/ivRegisterLogo"
+                android:id="@+id/ivLoginLogo"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="SabaytipKH Logo"
@@ -37,7 +37,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="12dp"
             android:text="SabaytipKH"
             android:textColor="#123C2F"
             android:textSize="28sp"
@@ -78,8 +78,8 @@
             android:background="@drawable/bg_input_rounded"
             android:drawableStart="@drawable/ic_email"
             android:drawablePadding="12dp"
-            android:drawableTint="#8C9390"
-            android:elevation="2dp"
+            android:drawableTint="#6B726E"
+            android:elevation="1dp"
             android:hint="Email Address"
             android:inputType="textEmailAddress"
             android:paddingHorizontal="16dp"
@@ -88,13 +88,13 @@
             android:textColorHint="#9AA09D"
             android:textSize="14sp" />
 
-        <!-- Password Input with Visible Eye Icon -->
+        <!-- Password Input with Toggle Eye Icon -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:layout_marginTop="14dp"
             android:background="@drawable/bg_input_rounded"
-            android:elevation="2dp">
+            android:elevation="1dp">
 
             <EditText
                 android:id="@+id/etLoginPassword"
@@ -103,7 +103,7 @@
                 android:background="@android:color/transparent"
                 android:drawableStart="@drawable/ic_lock"
                 android:drawablePadding="12dp"
-                android:drawableTint="#8C9390"
+                android:drawableTint="#6B726E"
                 android:hint="Password"
                 android:inputType="textPassword"
                 android:paddingStart="16dp"
@@ -116,14 +116,16 @@
             <ImageView
                 android:id="@+id/ivTogglePassword"
                 android:layout_width="24dp"
-                android:layout_height="20dp"
+                android:layout_height="24dp"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="14dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="Toggle Password Visibility"
                 android:focusable="true"
-                android:src="@drawable/ic_eye" />
+                android:padding="2dp"
+                android:src="@drawable/ic_eye"
+                app:tint="#6B726E" />
         </FrameLayout>
 
         <!-- Forgot Password -->
@@ -133,6 +135,9 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:layout_marginTop="10dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
             android:paddingVertical="4dp"
             android:text="Forgot Password?"
             android:textColor="#123C2F"
@@ -144,9 +149,9 @@
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
             android:layout_height="54dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="18dp"
             android:background="@drawable/bg_button_ripple"
-            android:elevation="4dp"
+            android:elevation="3dp"
             android:stateListAnimator="@null"
             android:text="Sign In  →"
             android:textAllCaps="false"
@@ -154,11 +159,19 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
+        <ProgressBar
+            android:id="@+id/progressLogin"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginTop="12dp"
+            android:indeterminateTint="#123C2F"
+            android:visibility="gone" />
+
         <!-- Divider -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="18dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -166,32 +179,32 @@
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"
-                android:background="#E3DDD3" />
+                android:background="#E6E9E7" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingHorizontal="12dp"
                 android:text="or continue with"
-                android:textColor="#8C9390"
+                android:textColor="#7D8580"
                 android:textSize="13sp" />
 
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"
-                android:background="#E3DDD3" />
+                android:background="#E6E9E7" />
         </LinearLayout>
 
-        <!-- Gmail Only -->
+        <!-- Gmail Button -->
         <LinearLayout
             android:id="@+id/btnGmailLogin"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="52dp"
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_input_rounded"
             android:clickable="true"
-            android:elevation="2dp"
+            android:elevation="1dp"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
             android:gravity="center"
@@ -218,7 +231,7 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="26dp"
+            android:layout_marginTop="24dp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -233,12 +246,14 @@
                 android:id="@+id/tvGoToRegister"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
                 android:paddingVertical="4dp"
                 android:text="Sign Up"
                 android:textColor="#123C2F"
                 android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
-
     </LinearLayout>
 </ScrollView>
