@@ -1,7 +1,9 @@
 package com.example.projectsabaytipkh;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.InputType;
 import android.text.TextUtils;
 import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
@@ -17,6 +19,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
@@ -29,6 +32,7 @@ import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 
@@ -91,8 +95,8 @@ public class LoginActivity extends AppCompatActivity {
         setupGoogleSignIn();
 
         ivTogglePassword.setOnClickListener(v -> togglePasswordVisibility());
-        btnLogin.setOnClickListener(v -> attemptLogin());
-        tvForgotPassword.setOnClickListener(v -> sendPasswordReset());
+        btnLogin.setOnClickListener(v -> continueWithEmail());
+        tvForgotPassword.setOnClickListener(v -> showForgotPasswordDialog());
 
         tvGoToRegister.setOnClickListener(v -> {
             startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
@@ -137,24 +141,63 @@ public class LoginActivity extends AppCompatActivity {
                     }
 
                     FirebaseUser user = mAuth.getCurrentUser();
-                    if (user != null) {
-                        saveUserDoc(user);
+                    if (user == null) {
+                        setLoading(false);
+                        Toast.makeText(this, "User session unavailable", Toast.LENGTH_SHORT).show();
+                        return;
                     }
+
+                    syncGoogleUserAndProceed(user);
+                });
+    }
+
+    private void syncGoogleUserAndProceed(FirebaseUser user) {
+        String uid = user.getUid();
+        String googleName = !TextUtils.isEmpty(user.getDisplayName()) ? user.getDisplayName().trim() : "Explorer";
+        String email = !TextUtils.isEmpty(user.getEmail()) ? user.getEmail().trim() : "";
+
+        db.collection("users")
+                .document(uid)
+                .get()
+                .addOnCompleteListener(task -> {
+                    String resolvedName = googleName;
+                    String resolvedCity = "Phnom Penh";
+
+                    Map<String, Object> profile = new HashMap<>();
+                    profile.put("uid", uid);
+                    profile.put("email", email);
+                    profile.put("provider", "google");
+
+                    if (task.isSuccessful() && task.getResult() != null && task.getResult().exists()) {
+                        DocumentSnapshot doc = task.getResult();
+                        String existingFullName = doc.getString("fullName");
+                        String existingCity = doc.getString("city");
+
+                        if (!TextUtils.isEmpty(existingFullName)) {
+                            resolvedName = existingFullName.trim();
+                        } else {
+                            profile.put("fullName", googleName);
+                            profile.put("displayName", googleName);
+                        }
+
+                        if (!TextUtils.isEmpty(existingCity)) {
+                            resolvedCity = existingCity.trim();
+                        } else {
+                            profile.put("city", resolvedCity);
+                        }
+                    } else {
+                        profile.put("fullName", googleName);
+                        profile.put("displayName", googleName);
+                        profile.put("city", resolvedCity);
+                    }
+
+                    db.collection("users").document(uid).set(profile, SetOptions.merge());
+
+                    savePrefsForUser(uid, resolvedName, email, resolvedCity);
                     setLoading(false);
                     Toast.makeText(this, "Signed in with Google", Toast.LENGTH_SHORT).show();
                     goToMain();
                 });
-    }
-
-    private void saveUserDoc(FirebaseUser user) {
-        Map<String, Object> profile = new HashMap<>();
-        profile.put("email", user.getEmail());
-        profile.put("displayName", user.getDisplayName());
-        profile.put("provider", "google");
-
-        db.collection("users")
-                .document(user.getUid())
-                .set(profile, SetOptions.merge());
     }
 
     private void togglePasswordVisibility() {
@@ -169,18 +212,21 @@ public class LoginActivity extends AppCompatActivity {
         etLoginPassword.setSelection(Math.max(0, selection));
     }
 
-    private void attemptLogin() {
+    /**
+     * បន្តជាមួយអ៊ីមែល៖ ពិនិត្យអ៊ីមែល និងពាក្យសម្ងាត់ រួចចូលគណនីតាម Firebase Auth.
+     */
+    private void continueWithEmail() {
         String email = etLoginEmail.getText().toString().trim();
         String password = etLoginPassword.getText().toString();
 
         if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etLoginEmail.setError("Please enter a valid email address");
+            etLoginEmail.setError("សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលឱ្យបានត្រឹមត្រូវ");
             etLoginEmail.requestFocus();
             return;
         }
 
         if (TextUtils.isEmpty(password)) {
-            etLoginPassword.setError("Please enter your password");
+            etLoginPassword.setError("សូមបញ្ចូលពាក្យសម្ងាត់");
             etLoginPassword.requestFocus();
             return;
         }
@@ -189,38 +235,134 @@ public class LoginActivity extends AppCompatActivity {
 
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
-                    setLoading(false);
                     if (!task.isSuccessful()) {
+                        setLoading(false);
                         String message = task.getException() != null
                                 ? task.getException().getMessage()
-                                : "Sign in failed";
+                                : "ការចូលគណនីបរាជ័យ";
                         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
                         return;
                     }
 
-                    Toast.makeText(this, "Welcome back", Toast.LENGTH_SHORT).show();
+                    FirebaseUser user = mAuth.getCurrentUser();
+                    if (user == null) {
+                        setLoading(false);
+                        Toast.makeText(this, "រកមិនឃើញសម័យគណនី", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    syncEmailUserAndProceed(user, email);
+                });
+    }
+
+    private void syncEmailUserAndProceed(FirebaseUser user, String fallbackEmail) {
+        String uid = user.getUid();
+        String authName = !TextUtils.isEmpty(user.getDisplayName()) ? user.getDisplayName().trim() : "Explorer";
+        String authEmail = !TextUtils.isEmpty(user.getEmail()) ? user.getEmail().trim() : fallbackEmail;
+
+        db.collection("users")
+                .document(uid)
+                .get()
+                .addOnCompleteListener(task -> {
+                    String resolvedName = authName;
+                    String resolvedEmail = authEmail;
+                    String resolvedCity = "Phnom Penh";
+
+                    if (task.isSuccessful() && task.getResult() != null && task.getResult().exists()) {
+                        DocumentSnapshot doc = task.getResult();
+                        String docName = doc.getString("fullName");
+                        String docEmail = doc.getString("email");
+                        String docCity = doc.getString("city");
+
+                        if (!TextUtils.isEmpty(docName)) {
+                            resolvedName = docName.trim();
+                        }
+                        if (!TextUtils.isEmpty(docEmail)) {
+                            resolvedEmail = docEmail.trim();
+                        }
+                        if (!TextUtils.isEmpty(docCity)) {
+                            resolvedCity = docCity.trim();
+                        }
+                    }
+
+                    savePrefsForUser(uid, resolvedName, resolvedEmail, resolvedCity);
+                    setLoading(false);
+                    Toast.makeText(this, "ស្វាគមន៍ការត្រឡប់មកវិញ", Toast.LENGTH_SHORT).show();
                     goToMain();
                 });
     }
 
-    private void sendPasswordReset() {
-        String email = etLoginEmail.getText().toString().trim();
-        if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etLoginEmail.setError("Enter your email first to reset password");
-            etLoginEmail.requestFocus();
-            return;
-        }
+    private void savePrefsForUser(String uid, String name, String email, String city) {
+        SharedPreferences prefs = getSharedPreferences(ProfileActivity.PREFS_NAME, MODE_PRIVATE);
+        String previousUid = prefs.getString(ProfileActivity.KEY_UID, "");
 
+        SharedPreferences.Editor editor = prefs.edit();
+        if (!uid.equals(previousUid)) {
+            editor.clear();
+        }
+        editor.putString(ProfileActivity.KEY_UID, uid)
+                .putString(ProfileActivity.KEY_NAME, name)
+                .putString(ProfileActivity.KEY_EMAIL, email)
+                .putString(ProfileActivity.KEY_CITY, city)
+                .apply();
+    }
+
+    /**
+     * ភ្លេចពាក្យសម្ងាត់៖ បើក Dialog កំណត់ពាក្យសម្ងាត់ឡើងវិញ ដោយបំពេញអ៊ីមែលពីប្រអប់ Login ទុកជាមុន។
+     */
+    private void showForgotPasswordDialog() {
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        container.setPadding(pad, pad / 2, pad, 0);
+
+        EditText etResetEmail = new EditText(this);
+        etResetEmail.setHint("បញ្ចូលអ៊ីមែលគណនីរបស់អ្នក");
+        etResetEmail.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        etResetEmail.setText(etLoginEmail.getText().toString().trim());
+        container.addView(etResetEmail);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("កំណត់ពាក្យសម្ងាត់ឡើងវិញ")
+                .setMessage("យើងនឹងផ្ញើតំណភ្ជាប់សម្រាប់កំណត់ពាក្យសម្ងាត់ថ្មីទៅកាន់អ៊ីមែលរបស់អ្នក។")
+                .setView(container)
+                .setPositiveButton("ផ្ញើតំណភ្ជាប់", null)
+                .setNegativeButton("បោះបង់", null)
+                .create();
+
+        dialog.setOnShowListener(d -> {
+            Button sendBtn = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            sendBtn.setOnClickListener(v -> {
+                String email = etResetEmail.getText().toString().trim();
+                if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    etResetEmail.setError("សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលឱ្យបានត្រឹមត្រូវ");
+                    etResetEmail.requestFocus();
+                    return;
+                }
+
+                sendBtn.setEnabled(false);
+                sendPasswordReset(email, dialog);
+            });
+        });
+
+        dialog.show();
+    }
+
+    private void sendPasswordReset(String email, AlertDialog dialog) {
         setLoading(true);
         mAuth.sendPasswordResetEmail(email)
                 .addOnCompleteListener(this, task -> {
                     setLoading(false);
                     if (task.isSuccessful()) {
-                        Toast.makeText(this, "Reset email sent to " + email, Toast.LENGTH_LONG).show();
+                        etLoginEmail.setText(email);
+                        dialog.dismiss();
+                        Toast.makeText(this, "បានផ្ញើអ៊ីមែលកំណត់ពាក្យសម្ងាត់ទៅ " + email, Toast.LENGTH_LONG).show();
                     } else {
+                        Button sendBtn = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+                        if (sendBtn != null) sendBtn.setEnabled(true);
                         String message = task.getException() != null
                                 ? task.getException().getMessage()
-                                : "Failed to send reset email";
+                                : "មិនអាចផ្ញើអ៊ីមែលកំណត់ពាក្យសម្ងាត់បានទេ";
                         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
                     }
                 });

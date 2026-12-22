@@ -1,6 +1,7 @@
 package com.example.projectsabaytipkh;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.text.method.HideReturnsTransformationMethod;
@@ -18,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserProfileChangeRequest;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -54,7 +56,6 @@ public class RegisterActivity extends AppCompatActivity {
         tvGoToLogin = findViewById(R.id.tvGoToLogin);
 
         ivToggleRegisterPassword.setOnClickListener(v -> togglePasswordVisibility());
-
         btnRegister.setOnClickListener(v -> attemptRegister());
 
         tvGoToLogin.setOnClickListener(v -> {
@@ -118,7 +119,13 @@ public class RegisterActivity extends AppCompatActivity {
                         return;
                     }
 
-                    saveUserProfileToFirestore(user.getUid(), fullName, email);
+                    UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
+                            .setDisplayName(fullName)
+                            .build();
+
+                    user.updateProfile(profileUpdates)
+                            .addOnCompleteListener(authUpdateTask ->
+                                    saveUserProfileToFirestore(user.getUid(), fullName, email));
                 });
     }
 
@@ -127,7 +134,16 @@ public class RegisterActivity extends AppCompatActivity {
         userProfile.put("uid", uid);
         userProfile.put("fullName", fullName);
         userProfile.put("email", email);
+        userProfile.put("city", "Phnom Penh");
         userProfile.put("createdAt", FieldValue.serverTimestamp());
+
+        SharedPreferences prefs = getSharedPreferences(ProfileActivity.PREFS_NAME, MODE_PRIVATE);
+        prefs.edit()
+                .putString(ProfileActivity.KEY_UID, uid)
+                .putString(ProfileActivity.KEY_NAME, fullName)
+                .putString(ProfileActivity.KEY_EMAIL, email)
+                .putString(ProfileActivity.KEY_CITY, "Phnom Penh")
+                .apply();
 
         db.collection("users")
                 .document(uid)
