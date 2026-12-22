@@ -15,9 +15,25 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -30,6 +46,30 @@ public class LoginActivity extends AppCompatActivity {
 
     private boolean isPasswordVisible = false;
     private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
+    private GoogleSignInClient googleSignInClient;
+
+    private final ActivityResultLauncher<Intent> googleSignInLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getData() == null) {
+                    setLoading(false);
+                    Toast.makeText(this, "Google sign-in cancelled", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(result.getData());
+                try {
+                    GoogleSignInAccount account = task.getResult(ApiException.class);
+                    firebaseAuthWithGoogle(account.getIdToken());
+                } catch (ApiException e) {
+                    setLoading(false);
+                    Toast.makeText(
+                            this,
+                            "Google sign-in failed (code " + e.getStatusCode() + ")",
+                            Toast.LENGTH_LONG
+                    ).show();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +77,7 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
         etLoginEmail = findViewById(R.id.etLoginEmail);
         etLoginPassword = findViewById(R.id.etLoginPassword);
@@ -47,6 +88,8 @@ public class LoginActivity extends AppCompatActivity {
         btnGmailLogin = findViewById(R.id.btnGmailLogin);
         progressLogin = findViewById(R.id.progressLogin);
 
+        setupGoogleSignIn();
+
         ivTogglePassword.setOnClickListener(v -> togglePasswordVisibility());
         btnLogin.setOnClickListener(v -> attemptLogin());
         tvForgotPassword.setOnClickListener(v -> sendPasswordReset());
@@ -56,9 +99,62 @@ public class LoginActivity extends AppCompatActivity {
             finish();
         });
 
-        btnGmailLogin.setOnClickListener(v ->
-                Toast.makeText(this, "Gmail sign-in will be configured next", Toast.LENGTH_SHORT).show()
+        btnGmailLogin.setOnClickListener(v -> startGoogleSignIn());
+    }
+
+    private void setupGoogleSignIn() {
+        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.default_web_client_id))
+                .requestEmail()
+                .build();
+        googleSignInClient = GoogleSignIn.getClient(this, gso);
+    }
+
+    private void startGoogleSignIn() {
+        setLoading(true);
+        googleSignInClient.signOut().addOnCompleteListener(task ->
+                googleSignInLauncher.launch(googleSignInClient.getSignInIntent())
         );
+    }
+
+    private void firebaseAuthWithGoogle(String idToken) {
+        if (TextUtils.isEmpty(idToken)) {
+            setLoading(false);
+            Toast.makeText(this, "Missing Google ID token", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        AuthCredential credential = GoogleAuthProvider.getCredential(idToken, null);
+        mAuth.signInWithCredential(credential)
+                .addOnCompleteListener(this, task -> {
+                    if (!task.isSuccessful()) {
+                        setLoading(false);
+                        String message = task.getException() != null
+                                ? task.getException().getMessage()
+                                : "Firebase Google sign-in failed";
+                        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                        return;
+                    }
+
+                    FirebaseUser user = mAuth.getCurrentUser();
+                    if (user != null) {
+                        saveUserDoc(user);
+                    }
+                    setLoading(false);
+                    Toast.makeText(this, "Signed in with Google", Toast.LENGTH_SHORT).show();
+                    goToMain();
+                });
+    }
+
+    private void saveUserDoc(FirebaseUser user) {
+        Map<String, Object> profile = new HashMap<>();
+        profile.put("email", user.getEmail());
+        profile.put("displayName", user.getDisplayName());
+        profile.put("provider", "google");
+
+        db.collection("users")
+                .document(user.getUid())
+                .set(profile, SetOptions.merge());
     }
 
     private void togglePasswordVisibility() {

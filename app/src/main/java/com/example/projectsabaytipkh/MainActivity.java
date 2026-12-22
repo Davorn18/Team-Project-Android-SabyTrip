@@ -13,6 +13,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 public class MainActivity extends AppCompatActivity {
 
     private static final int MAX_APPENDED_CARDS = 10;
@@ -320,9 +322,13 @@ public class MainActivity extends AppCompatActivity {
 
         View navProfile = findViewById(R.id.navProfile);
         if (navProfile != null) {
-            navProfile.setOnClickListener(v ->
-                    Toast.makeText(this, "Traveler profile", Toast.LENGTH_SHORT).show()
-            );
+            navProfile.setOnClickListener(v -> {
+                if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+                    startActivity(new Intent(MainActivity.this, ProfileActivity.class));
+                } else {
+                    startActivity(new Intent(MainActivity.this, LoginActivity.class));
+                }
+            });
         }
     }
 
